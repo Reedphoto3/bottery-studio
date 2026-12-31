@@ -13,9 +13,10 @@ HEADER = 48
 
 def read_square(path):
     with Image.open(path) as source:
-        if source.width != source.height:
+        transposed = ImageOps.exif_transpose(source)
+        if transposed.width != transposed.height:
             raise ValueError(f"{path.name}: expected a square image")
-        return ImageOps.exif_transpose(source).convert("RGBA")
+        return transposed.convert("RGBA")
 
 
 def mask(size, circle):
@@ -60,6 +61,14 @@ def render(paths):
     return sheet
 
 
+def format_error(exc):
+    if isinstance(exc, OSError) and getattr(exc, "filename", None):
+        label = Path(exc.filename).name or "path"
+        reason = exc.strerror or exc.__class__.__name__
+        return f"{label}: {reason}"
+    return str(exc)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("images", nargs="+", type=Path)
@@ -72,7 +81,7 @@ def main():
         with args.out.open("xb") as handle:
             sheet.save(handle, "PNG")
     except (ValueError, OSError, Image.DecompressionBombError) as exc:
-        parser.error(str(exc))
+        parser.error(format_error(exc))
 
 
 if __name__ == "__main__":

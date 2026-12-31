@@ -1,4 +1,0 @@
-interface:
-  display_name: "Bottery Studio · 给 Bot 捏个头像"
-  short_description: "用脱敏描述为角色或 Bot 设计正视或 15–30° 微侧哑光软陶头像并验收 32px 圆裁（非商用）"
-  default_prompt: "用 $clay-avatar-studio 画一只自然微侧 20°、前胸朝向观者、眯眼微笑并双爪托着棕色马克杯的橘猫。做成细腻哑光圆润软陶大头近景头像，浅黄色纯底。只用文字描述，不传参考图。"

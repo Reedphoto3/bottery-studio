@@ -1,14 +1,14 @@
-# Bottery Studio 非商业用途许可（草案）
-# Bottery Studio Noncommercial License (Draft)
+# Bottery Studio 非商业用途许可 v1.0
+# Bottery Studio Noncommercial License v1.0
 
-Copyright (c) 2026 Bottery Studio Contributors
+Copyright (c) 2026 Reedphoto3 and Bottery Studio Contributors
 
 ## 1. 适用范围与例外（Scope & Exclusions）
 
-本许可仅适用于本项目的原创源代码、脚本（含 `scripts/preview.py`）、测试代码（`tests/`）、原创技能指令（`SKILL.md`、`agents/openai.yaml`）、提示词模板及文字文档（`README.md`、`USAGE.md`、`references/*.md` 等），以下统称“受覆盖材料”。
+本许可仅在权利人依法有权许可的范围内适用，覆盖本项目的原创源代码、脚本（含 `scripts/preview.py`）、测试代码（`tests/`）、原创技能指令（`SKILL.md`、`agents/openai.yaml`）、提示词模板及文字文档（`README.md`、`USAGE.md`、`references/*.md` 等），以下统称“受覆盖材料”。各位贡献者对其各自提交的原创贡献保留相应权利。
 
-- **图片资产单列**：`gallery/` 图库与 `skills/clay-avatar-studio/assets/references/` 随包参考图均为 AI 生成示例图像，**不适用**本许可，其使用边界见 `USAGE.md` 与 `skills/clay-avatar-studio/references/license.md`。
-- **第三方组件例外**：本仓库未打包第三方依赖库（例如本地预览脚本按需使用的 `Pillow`）；用户自行安装的第三方组件仍受其各自原有许可证约束（如 Pillow 的 MIT-CMU 许可）。
+- **图片资产单列**：`gallery/` 图库与 `skills/bottery-studio/assets/references/` 随包参考图均为 AI 生成示例图像，**不适用**本许可，其边界另见根目录 `USAGE.md` 与随包 `references/license.md`。
+- **第三方组件例外**：本仓库未打包第三方依赖库（例如本地预览脚本与测试按需使用的 `Pillow`）；用户自行安装的第三方组件仍受其各自原有许可证约束（如 Pillow 的 MIT-CMU 许可）。
 
 ## 2. 按用途判定的非商业授权（Permitted Noncommercial Use）
 
@@ -24,7 +24,7 @@ Copyright (c) 2026 Bottery Studio Contributors
 
 ## 3. 商业用途须另行书面许可（Commercial Uses Prohibited Without Written Permission）
 
-凡以直接或间接的商业利益、营利或商业报酬为目的的使用，均**超出**本许可范围，必须事先取得权利人的**另行书面授权**，包括但不限于：
+凡以直接或间接的商业利益、营利或商业报酬为目的的使用，均**超出**本许可范围，必须事先取得相应权利人的**另行书面授权**，包括但不限于：
 
 - 直接或打包售卖受覆盖材料或其修改版本；
 - 收费接单、外包定制或有偿代工服务；
@@ -32,16 +32,18 @@ Copyright (c) 2026 Bottery Studio Contributors
 - 作为商业客户项目交付物或商业产品组成部分；
 - 用于商业营销推广、广告投放或付费再分发。
 
-## 4. 非开源声明与不默示授权（Not Open Source; No Implied Rights）
+`Reedphoto3` 为本项目维护方及自有原创内容的授权联系方；商业授权咨询公开入口为：<https://github.com/Reedphoto3/bottery-studio/issues>。
+
+## 4. 非开源声明、违约终止与不默示授权（Not Open Source; Termination; No Implied Rights）
 
 - 本许可为项目专用非商业用途许可，**不属于 OSI 认可的开源许可证（Not an Open Source License）**。
-- 除本许可明确授予的非商业权限外，权利人不默示授予任何其他权利、再许可权、商标使用权或合作背书。
-- 本许可不限制适用法律赋予你的法定合理使用或其他强制性例外权利。
+- 如你违反本许可任何条款，本许可授予的权利将自动终止；在停止违约行为并取得权利人书面恢复前，不得继续使用或分发受覆盖材料。
+- 除本许可明确授予的非商业权限外，权利人不默示授予任何其他权利、再许可权、商标使用权或合作背书；本许可不限制适用法律赋予你的法定合理使用或其他强制性例外权利。
 
 ## 5. 用户独立生成品边界（Independent User Outputs）
 
-本许可不声称可约束或主张控制用户仅依据本技能文字、流程或纯文字提示独立生成的全新图像。用户独立生成内容的权利归属、商用合规及第三方权利核查，取决于所用模型/平台条款、实际输入素材及适用法律，由用户自行负责。
+本许可不对用户仅依据本技能文字、流程或纯文字提示独立生成的全新图像主张归属或排他控制。用户独立生成内容的权利归属、商用合规及第三方权利核查，取决于所用模型/平台条款、实际输入素材及适用法律，由用户自行负责。
 
 ## 6. 免责与效力边界（Disclaimer）
 
-在适用法律允许的最大范围内，受覆盖材料按“现状（AS-IS）”提供，不附带任何明示或默示担保（包括但不限于适销性、特定用途适用性及不侵权担保）；权利人不对因使用或无法使用受覆盖材料产生的任何直接或间接损害承担责任。本草案为项目专用许可条款，其解释与适用以强制性法律规定为限。
+在适用法律允许的最大范围内，受覆盖材料按“现状（AS-IS）”提供，不附带任何明示或默示担保（包括但不限于适销性、特定用途适用性及不侵权担保）；权利人不对因使用或无法使用受覆盖材料产生的任何直接或间接损害承担责任。本许可的解释与执行以适用法律的强制性规定为限。

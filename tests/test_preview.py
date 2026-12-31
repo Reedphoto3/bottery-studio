@@ -1,4 +1,7 @@
 """Offline smoke tests using synthetic pixels only."""
+import os
+import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -7,7 +10,8 @@ from pathlib import Path
 
 from PIL import Image, PngImagePlugin
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "clay-avatar-studio" / "scripts" / "preview.py"
+SKILL_ROOT = Path(__file__).resolve().parents[1] / "skills" / "bottery-studio"
+SCRIPT = SKILL_ROOT / "scripts" / "preview.py"
 
 
 class SheetTests(unittest.TestCase):
@@ -21,10 +25,10 @@ class SheetTests(unittest.TestCase):
         meta.add_text("Comment", "dummy metadata")
         Image.new("RGB", (100, 100), "red").save(self.source, pnginfo=meta)
 
-    def invoke(self, *inputs):
+    def invoke(self, *inputs, script=SCRIPT, cwd=None):
         return subprocess.run(
-            [sys.executable, str(SCRIPT), "--out", str(self.out), *map(str, inputs)],
-            cwd=self.root, capture_output=True, text=True,
+            [sys.executable, "-B", str(script), "--out", str(self.out), *map(str, inputs)],
+            cwd=cwd or self.root, capture_output=True, text=True,
         )
 
     def test_sizes_masks_order_and_privacy(self):
@@ -65,3 +69,35 @@ class SheetTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("square image", result.stderr)
         self.assertFalse(self.out.exists())
+
+    def test_readonly_skill_called_from_external_workdir_and_basename_error(self):
+        with tempfile.TemporaryDirectory() as ro_tmp, tempfile.TemporaryDirectory() as work_tmp:
+            ro_skill = Path(ro_tmp) / "bottery-studio"
+            shutil.copytree(SKILL_ROOT, ro_skill)
+            # Lock down skill directory tree as read-only
+            for dirpath, dirnames, filenames in os.walk(ro_skill, topdown=False):
+                for fn in filenames:
+                    os.chmod(Path(dirpath) / fn, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+                os.chmod(dirpath, stat.S_IRUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP)
+
+            def restore_perms():
+                for dirpath, _, filenames in os.walk(ro_skill):
+                    os.chmod(dirpath, 0o755)
+                    for fn in filenames:
+                        os.chmod(Path(dirpath) / fn, 0o644)
+            self.addCleanup(restore_perms)
+
+            work_dir = Path(work_tmp)
+            out_file = work_dir / "review.png"
+            self.out = out_file
+            res = self.invoke(self.source, script=ro_skill / "scripts" / "preview.py", cwd=work_dir)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue(out_file.is_file())
+
+            # Missing file error should report basename without echoing full temp parent path
+            missing = work_dir / "missing-sample.png"
+            self.out = work_dir / "review2.png"
+            err_res = self.invoke(missing, script=ro_skill / "scripts" / "preview.py", cwd=work_dir)
+            self.assertNotEqual(err_res.returncode, 0)
+            self.assertIn("missing-sample.png", err_res.stderr)
+            self.assertNotIn(str(work_dir), err_res.stderr)
